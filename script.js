@@ -89,22 +89,22 @@ if (form) {
     let valid = true;
 
     if (!name) {
-      showError('name', 'Podaj imię i nazwisko');
+      showError('name', 'Enter your full name.');
       valid = false;
     }
     if (!email) {
-      showError('email', 'Podaj adres e-mail');
+      showError('email', 'Enter your email address.');
       valid = false;
     } else if (!EMAIL_RE.test(email)) {
-      showError('email', 'Podaj prawidłowy adres e-mail');
+      showError('email', 'Enter a valid email address.');
       valid = false;
     }
     if (!message) {
-      showError('message', 'Napisz wiadomość');
+      showError('message', 'Enter a message.');
       valid = false;
     }
     if (!privacy) {
-      showError('privacy', 'Wymagana zgoda na przetwarzanie danych');
+      showError('privacy', 'Please consent to the processing of your data.');
       valid = false;
     }
 
@@ -112,7 +112,7 @@ if (form) {
 
     const submitBtn = form.querySelector('[type="submit"]');
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Wysyłanie…';
+    submitBtn.textContent = 'Sending…';
 
     try {
       const res = await fetch(form.action, {
@@ -124,21 +124,21 @@ if (form) {
       if (res.ok) {
         form.innerHTML = `
           <div class="form-success">
-            <strong>Dziękujemy, ${name}!</strong>
-            Twoja wiadomość została wysłana. Odpiszemy wkrótce na adres ${email}.
+            <strong>Thank you!</strong>
+            Your message has been sent. I’ll reply by email soon.
           </div>`;
       } else {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'WYŚLIJ WIADOMOŚĆ';
+        submitBtn.textContent = 'SEND MESSAGE';
         const data = await res.json().catch(() => ({}));
         const errMsg = data.errors?.map(err => err.message).join(', ')
-          || 'Coś poszło nie tak. Spróbuj ponownie lub napisz na hello@drogulski.com';
+          || 'Something went wrong. Try again or email hello@drogulski.com';
         alert(errMsg);
       }
     } catch {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'WYŚLIJ WIADOMOŚĆ';
-      alert('Brak połączenia. Spróbuj ponownie.');
+      submitBtn.textContent = 'SEND MESSAGE';
+      alert('Connection failed. Please try again.');
     }
   });
 }
