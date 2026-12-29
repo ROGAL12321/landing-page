@@ -257,6 +257,22 @@ img { max-width: 100%; display: block; }
   color: #fff;
 }
 
+.hero__title span {
+  display: block;
+  margin-top: 16px;
+  font-size: 0.52em;
+  font-weight: 500;
+  letter-spacing: normal;
+  color: var(--gold);
+}
+
+.about__linkedin {
+  color: #1a1a1a;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* =========================================
    ABOUT  (light section)
    ========================================= */
