@@ -301,12 +301,6 @@ img { max-width: 100%; display: block; }
 .about__content p.about__lead { color: #1a1a1a; }
 .about__content strong { color: #1a1a1a; }
 
-.about__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 8px 0 28px;
-}
 .chip {
   font-size: 11px;
   font-weight: 500;
@@ -316,16 +310,6 @@ img { max-width: 100%; display: block; }
   color: #666;
   border-radius: 100px;
   white-space: nowrap;
-}
-
-.about__quote {
-  font-size: 18px !important;
-  font-style: italic;
-  color: #1a1a1a !important;
-  border-left: 2px solid var(--gold);
-  padding-left: 20px;
-  margin-bottom: 36px !important;
-  line-height: 1.6 !important;
 }
 
 .about__photo {
@@ -1212,6 +1196,5 @@ img { max-width: 100%; display: block; }
    ========================================= */
 @media (max-width: 420px) {
   .hero__title { font-size: 30px; }
-  .about__chips { gap: 6px; }
   .chip { font-size: 10px; padding: 5px 11px; }
 }
